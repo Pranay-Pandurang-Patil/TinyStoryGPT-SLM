@@ -128,8 +128,7 @@ Implementation will progress incrementally, beginning with PyTorch fundamentals 
 ## Author
 
 **Pranay Pandurang Patil**
-
-AI/ML Enthusiast | Aspiring Machine Learning Engineer
+CSE student at KLS GIT BELGAUM 
 
 ---
 
