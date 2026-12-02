@@ -128,8 +128,7 @@ Implementation will progress incrementally, beginning with PyTorch fundamentals 
 ## Author
 
 **Pranay Pandurang Patil**
-CSE student at KLS GIT BELGAUM 
+CSE student at KLS GIT Belgaum 
 
 ---
 
-*This project is developed for educational purposes to gain practical experience in building and fine-tuning Small Language Models.*
