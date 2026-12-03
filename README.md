@@ -119,9 +119,7 @@ Implementation will progress incrementally, beginning with PyTorch fundamentals 
 - Experiment with different model configurations.
 - Compare custom GPT and fine-tuned pretrained models.
 - Analyze training and validation loss.
-- Improve text-generation quality.
-- Develop an interactive story-generation interface.
-- Document experiments, observations, and results.
+- Improve text-generation quality for future purpose.
 
 ---
 
