@@ -18,9 +18,7 @@ The primary objective is to understand how modern language models work internall
 - Train a small language model using the TinyStories dataset.
 - Experiment with text generation and model evaluation.
 - Fine-tune a small pretrained language model using parameter-efficient techniques such as LoRA.
-- Compare the performance of a custom GPT model and a fine-tuned pretrained model.
-- Develop a practical story-generation application.
-
+- Efficient and memory friendly SLM
 ---
 
 ## Project Architecture
