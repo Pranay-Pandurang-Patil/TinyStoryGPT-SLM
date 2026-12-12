@@ -1,209 +1,350 @@
 TinyStoryGPT-SLM
 
-Building a Small GPT-Based Language Model for Story Generation
+Building a GPT-Based Small Language Model for Story Generation
 
-TinyStoryGPT-SLM is a learning-oriented AI/ML project focused on understanding, implementing, and experimenting with Small Language Models (SLMs) for creative text generation.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white" />
+  <img src="https://img.shields.io/badge/Architecture-Decoder--Only%20Transformer-purple" />
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange" />
+</p>TinyStoryGPT-SLM is an experimental Small Language Model (SLM) project focused on implementing a GPT-style decoder-only Transformer from scratch using PyTorch.
 
-The project aims to build a GPT-style decoder-only Transformer from scratch using PyTorch, train it on the TinyStories dataset, and explore fine-tuning small pretrained language models using parameter-efficient techniques.
+The project explores the complete language modeling pipeline, including dataset preprocessing, tokenization, embedding layers, self-attention, Transformer blocks, model training, and autoregressive text generation.
 
-The primary objective is to gain practical experience with the internal working of modern language models, covering everything from tokenization and embeddings to self-attention, Transformer architecture, model training, and autoregressive text generation.
+Using the "TinyStories dataset" (https://huggingface.co/datasets/roneneldan/TinyStories), the project aims to develop a lightweight language model capable of generating coherent, short-form stories while providing practical insights into the architecture and training of modern language models.
 
----
-
-Project Objectives
-
-- Understand the fundamentals of Deep Learning and Natural Language Processing.
-- Implement a GPT-style decoder-only Transformer using PyTorch.
-- Explore tokenization, embeddings, positional encoding, and self-attention.
-- Prepare and process the TinyStories dataset for language model training.
-- Train a small language model from scratch.
-- Experiment with autoregressive text generation.
-- Understand model evaluation using training and validation loss.
-- Explore fine-tuning pretrained small language models.
-- Implement parameter-efficient fine-tuning techniques such as LoRA.
-- Investigate efficient and memory-friendly SLM architectures.
+A second phase extends the project toward fine-tuning pretrained small language models using Parameter-Efficient Fine-Tuning (PEFT) techniques such as LoRA.
 
 ---
 
-Project Architecture
+Table of Contents
 
-The project is divided into two major implementation phases.
+- "Overview" (#overview)
+- "Project Objectives" (#project-objectives)
+- "Architecture" (#architecture)
+- "Dataset" (#dataset)
+- "Technology Stack" (#technology-stack)
+- "Implementation Progress" (#implementation-progress)
+- "Project Structure" (#project-structure)
+- "Development Environment" (#development-environment)
+- "Installation" (#installation)
+- "Execution" (#execution)
+- "Evaluation Metrics" (#evaluation-metrics)
+- "Roadmap" (#roadmap)
+- "Learning Outcomes" (#learning-outcomes)
+- "Author" (#author)
 
-Phase 1: GPT From Scratch
+---
 
-Build a small GPT-style language model while understanding its internal architecture.
+Overview
 
-Implementation components:
+The project is organized into two major phases:
 
-1. PyTorch fundamentals and tensor operations.
-2. TinyStories dataset preparation.
-3. Text tokenization using tiktoken.
-4. Token and positional embeddings.
-5. Self-attention mechanism.
-6. Multi-head attention.
-7. Feed-forward neural network.
-8. Transformer blocks.
-9. GPT model architecture.
-10. Model training and evaluation.
-11. Autoregressive text generation.
+Phase 1 — GPT From Scratch
 
-Dataset: "TinyStories – Hugging Face" (https://huggingface.co/datasets/roneneldan/TinyStories)
+Implementation of a custom GPT-style language model using PyTorch.
 
-Tokenizer: GPT-2 tokenizer using tiktoken (50,257-token vocabulary).
+Key components:
 
-Phase 2: Small LLM Fine-Tuning
+- Dataset preprocessing and tokenization.
+- Token and positional embeddings.
+- Causal self-attention.
+- Multi-head attention.
+- Feed-forward neural networks.
+- Residual connections and layer normalization.
+- Decoder-only Transformer blocks.
+- Autoregressive language modeling.
+- Training, validation, and text generation.
 
-Explore fine-tuning existing small pretrained language models and compare their performance with the custom GPT model.
+Phase 2 — Pretrained SLM Fine-Tuning
 
-Planned components:
+Exploration of fine-tuning existing small pretrained language models.
+
+Key components:
 
 - Hugging Face Transformers.
-- Dataset preparation and preprocessing.
-- Supervised fine-tuning (SFT).
-- LoRA (Low-Rank Adaptation).
+- Supervised Fine-Tuning (SFT).
 - Parameter-Efficient Fine-Tuning (PEFT).
+- LoRA-based adaptation.
 - Model evaluation and comparison.
-- Text generation and inference.
+- Inference and text generation.
+
+---
+
+Architecture
+
+Phase 1: Custom GPT Architecture
+
+The first phase follows a decoder-only Transformer architecture inspired by GPT.
+
+             Input Text
+                 |
+                 v
+          GPT-2 Tokenizer
+                 |
+                 v
+          Token IDs
+                 |
+                 v
+          Token Embeddings
+                 +
+        Positional Embeddings
+                 |
+                 v
+        Transformer Blocks
+                 |
+          +------+------+
+          |             |
+          v             |
+     Causal Self-       |
+       Attention        |
+          |             |
+          v             |
+     Feed-Forward       |
+       Network          |
+          |             |
+          +-------------+
+                 |
+                 v
+          Final Layer Norm
+                 |
+                 v
+           Linear Head
+                 |
+                 v
+           Logits Output
+                 |
+                 v
+        Next Token Prediction
+                 |
+                 v
+       Autoregressive Generation
+
+Model Configuration
+
+The initial model implementation has approximately 30 million trainable parameters.
+
+Configuration| Value
+Architecture| Decoder-only Transformer
+Parameters| 29,995,392
+Vocabulary Size| 50,257
+Batch Size (initial test)| 32
+Context Length (initial test)| 128
+Framework| PyTorch
+
+The above describes the initial implementation and testing configuration, not a finalized training configuration.
+
+---
+
+Dataset
+
+TinyStories is the primary dataset used for training the custom GPT model.
+
+Source: "roneneldan/TinyStories – Hugging Face" (https://huggingface.co/datasets/roneneldan/TinyStories)
+
+The dataset contains short, simple stories designed for language model training and experimentation.
+
+Dataset Statistics
+
+Split| Number of Stories| Tokens| Size
+Training| 2,119,719| 471,872,517| 900.03 MB
+Validation| 21,990| 4,743,928| 9.05 MB
+
+Preprocessing Pipeline
+
+1. Load the TinyStories dataset.
+2. Extract and preprocess story text.
+3. Tokenize text using the GPT-2 tokenizer.
+4. Convert token sequences into numerical representations.
+5. Store tokenized data in binary files for efficient training.
+
+Tokenizer: "tiktoken" (https://github.com/openai/tiktoken)
+Encoding: GPT-2
+Vocabulary Size: 50,257
 
 ---
 
 Technology Stack
 
-Category| Technologies
-Programming Language| Python
-Deep Learning| PyTorch
-NLP| Tokenization, Embeddings, Language Modeling
-Model Architecture| GPT, Transformer
+Component| Technology
+Language| Python
+Deep Learning Framework| PyTorch
+NLP| Natural Language Processing
+Model Architecture| GPT / Transformer
 Dataset| TinyStories
 Tokenization| tiktoken
-Fine-Tuning| Hugging Face Transformers, PEFT, LoRA
-Experimentation| Jupyter Notebook, Google Colab
-Development| VS Code
-Version Control| Git & GitHub
+Fine-Tuning| Hugging Face Transformers
+Parameter-Efficient Fine-Tuning| PEFT / LoRA
+Experimentation| Jupyter Notebook
+GPU Training| Google Colab
+Development Environment| VS Code
+Version Control| Git / GitHub
 
 ---
 
-Current Implementation Progress
+Implementation Progress
 
-The project has moved beyond the initial planning stage. Development is progressing incrementally, beginning with PyTorch fundamentals and moving toward building and training a GPT model.
+Component| Status
+Repository and project setup| Completed
+PyTorch fundamentals| In Progress
+TinyStories dataset preparation| Completed
+GPT-2 tokenization| Completed
+Binary dataset generation| Completed
+Initial GPT model implementation| Implemented
+Forward-pass validation| Completed
+Full model training| Pending
+Training and validation analysis| Pending
+Text generation| Pending
+Pretrained SLM fine-tuning| Planned
+LoRA implementation| Planned
+Model comparison| Planned
 
-Completed / Implemented
+Initial Model Validation
 
-- Created the GitHub repository and initial project structure.
-- Started learning and implementing PyTorch fundamentals.
-- Prepared the TinyStories dataset.
-- Implemented text tokenization using the GPT-2 tokenizer through tiktoken.
-- Generated tokenized binary training and validation datasets.
-- Developed the GPT model training code.
-- Performed initial model execution and forward-pass testing.
-- Verified model output dimensions and initial loss calculation.
+The initial forward-pass test successfully generated the expected output dimensions.
 
-Dataset Preparation
-
-The TinyStories dataset has been processed into binary token files for efficient training.
-
-Dataset| Stories / Samples| Tokens| Approx. Size
-Training| 2,119,719| 471,872,517| 900.03 MB
-Validation| 21,990| 4,743,928| 9.05 MB
-
-Tokenization details:
-
-- Tokenizer: GPT-2
-- Library: tiktoken
-- Vocabulary size: 50,257
-
-Initial Model Testing
-
-The initial GPT model execution has been tested with the following configuration:
-
-Parameter| Value
-Total Parameters| 29,995,392
+Metric| Result
+Model Parameters| 29,995,392
 Batch Size| 32
 Sequence Length| 128
-Vocabulary Size| 50,257
-Initial Test Loss| 10.9025
+Output Shape| "(32, 128, 50257)"
+Initial Loss| 10.9025
 
-The model successfully produced logits with the expected output shape of "(32, 128, 50257)".
-
-These results represent initial execution and forward-pass validation, not completed model training.
+Initial loss is recorded for implementation validation. It is not a final model performance metric.
 
 ---
 
-Training Environment and Workflow
+Project Structure
 
-The project uses local development alongside cloud-based GPU resources.
+The repository is organized to separate source code, experiments, and documentation.
 
-Local Development – VS Code
+TinyStoryGPT-SLM/
+│
+├── data/
+│   └── .gitkeep
+│
+├── notebooks/
+│   └── TinyStoryGPT_Training.ipynb
+│
+├── src/
+│   └── 06_train.py
+│
+├── checkpoints/
+│   └── .gitkeep
+│
+├── README.md
+├── requirements.txt
+└── .gitignore
 
-- Python implementation and debugging.
-- Project organization and code management.
-- Notebook management.
-- Git and GitHub version control.
+The structure represents the current working organization and can expand as additional model components are implemented.
 
-Cloud Execution – Google Colab
+Large datasets, generated binary files, and model checkpoints are excluded from version control.
 
-- GPU-based model training.
-- Experiments with different model configurations.
-- Training and validation.
-- Model evaluation and generation experiments.
+---
 
-Google Colab's free GPU availability and session limits may vary.
+Development Environment
+
+The project uses a hybrid development and experimentation workflow.
+
+Environment| Purpose
+Local VS Code| Implementation, debugging, and project management
+Google Colab| GPU-based training and experimentation
+GitHub| Source code and notebook version control
+
+GPU availability in Google Colab depends on the available runtime and usage limits.
 
 Development Workflow
 
-1. Implement and organize project code locally.
+1. Develop and organize code locally.
 2. Execute GPU-intensive experiments in Google Colab.
-3. Save completed notebooks and necessary training artifacts.
-4. Download completed ".ipynb" notebooks.
-5. Add notebooks to the local project's "notebooks/" directory.
-6. Commit and push the relevant code and notebooks to GitHub.
+3. Save completed notebooks.
+4. Download notebooks and integrate them into the local project.
+5. Commit and push source code and notebooks to GitHub.
 
-Repository management: Large datasets, generated binary files, model checkpoints, and other training artifacts are kept outside GitHub to maintain a lightweight repository.
+---
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/Pranay-Pandurang-Patil/TinyStoryGPT-SLM.git
+
+cd TinyStoryGPT-SLM
+
+Create a virtual environment:
+
+python -m venv venv
+
+Activate the environment on Windows:
+
+venv\Scripts\activate
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+GPU-enabled PyTorch installation should be configured according to the available hardware and CUDA compatibility.
+
+---
+
+Execution
+
+Model development and GPU-intensive experimentation are currently performed using Google Colab notebooks.
+
+Open:
+
+notebooks/TinyStoryGPT_Training.ipynb
+
+Run the notebook cells in sequence after setting up the required dataset and environment.
+
+For local source-code execution, use the corresponding scripts under "src/" once their dependencies and data paths are configured.
+
+---
+
+Evaluation Metrics
+
+The following metrics and evaluation approaches are intended for model analysis:
+
+- Training Loss: Measures prediction error on training data.
+- Validation Loss: Evaluates generalization on unseen validation data.
+- Perplexity: Measures language model prediction uncertainty.
+- Generation Quality: Evaluates coherence, relevance, and consistency of generated stories.
+- Model Efficiency: Analyzes parameter count, memory consumption, and inference performance.
+
+---
+
+Roadmap
+
+- [x] Initialize repository and development environment.
+- [x] Prepare TinyStories dataset.
+- [x] Implement GPT-2 tokenization pipeline.
+- [x] Generate binary tokenized datasets.
+- [x] Implement initial GPT model training code.
+- [x] Validate model forward pass.
+- [ ] Complete custom GPT training.
+- [ ] Implement and evaluate autoregressive text generation.
+- [ ] Analyze training and validation performance.
+- [ ] Fine-tune a pretrained small language model.
+- [ ] Experiment with LoRA and PEFT.
+- [ ] Compare custom GPT and pretrained SLM performance.
+- [ ] Explore memory-efficient training and inference.
 
 ---
 
 Learning Outcomes
 
-Through this project, the following concepts are being explored practically:
+This project provides practical exposure to:
 
-- Neural Networks and Backpropagation.
-- PyTorch and Deep Learning workflows.
+- Deep Learning and Neural Networks.
+- PyTorch model development.
 - Natural Language Processing.
-- Tokenization and Embeddings.
-- Positional Encoding.
-- Scaled Dot-Product Attention.
-- Multi-Head Self-Attention.
-- Transformer Architecture.
-- GPT Model Implementation.
-- Language Model Training.
-- Autoregressive Text Generation.
-- Model Evaluation.
-- Fine-Tuning and Parameter-Efficient Fine-Tuning.
-
----
-
-Future Enhancements
-
-- Complete training of the custom GPT model.
-- Experiment with different model configurations and hyperparameters.
-- Improve text-generation quality.
-- Analyze training and validation loss.
-- Implement and experiment with LoRA-based fine-tuning.
-- Compare the custom GPT model with pretrained small language models.
-- Explore memory-efficient training and inference.
-- Evaluate the models on story-generation tasks.
-
----
-
-Project Status
-
-Status: Implementation and Experimentation in Progress 🚧
-
-The project is currently progressing through the first phase of GPT development.
-
-Dataset preparation, tokenization, initial model implementation, and forward-pass testing have been completed. Further work focuses on model training, evaluation, and text generation.
-
-The second phase, involving pretrained SLM fine-tuning and LoRA, is planned for a later stage.
+- Tokenization and embedding representations.
+- Self-attention and Transformer architecture.
+- GPT-based language modeling.
+- Model optimization and training.
+- Autoregressive text generation.
+- Fine-tuning and parameter-efficient adaptation.
+- Evaluation of small language models.
 
 ---
 
@@ -211,11 +352,13 @@ Author
 
 Pranay Pandurang Patil
 
-Computer Science and Engineering Student
+Computer Science and Engineering
 KLS Gogte Institute of Technology, Belagavi
 
-GitHub: "Pranay-Pandurang-Patil" (https://github.com/Pranay-Pandurang-Patil)
+- GitHub: "Pranay Pandurang Patil" (https://github.com/Pranay-Pandurang-Patil)
 
 ---
 
-An ongoing learning project exploring the architecture, implementation, and practical development of Small Language Models from the ground up.
+License
+
+This project is intended for educational and research purposes. A formal open-source license can be added when the repository's licensing terms are finalized.
