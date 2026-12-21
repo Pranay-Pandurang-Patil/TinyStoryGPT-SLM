@@ -358,7 +358,3 @@ KLS Gogte Institute of Technology, Belagavi
 - GitHub: "Pranay Pandurang Patil" (https://github.com/Pranay-Pandurang-Patil)
 
 ---
-
-License
-
-This project is intended for educational and research purposes. A formal open-source license can be added when the repository's licensing terms are finalized.
